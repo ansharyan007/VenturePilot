@@ -1,7 +1,109 @@
-# BuildMyIdea
+# Yubi Engineering Campus Challenge — Problem 5
 
-An electronics startup planning workspace with visual decision tools, persistent
-startup data, and a bounded multi-agent LLM workflow backed by vector retrieval.
+**Autonomous Portfolio Management System**\
+**Candidate:** Aniket Raj · VIT Chennai · 23BAI1243\
+**Repository:** [ansharyan007/VenturePilot](https://github.com/ansharyan007/VenturePilot)
+**Target commit:** `0a6f16ddb6db4e77fa40130b4bd135e45839f2bb`
+
+This repository contains the Yubi challenge submission and the existing BuildMyIdea /
+VenturePilot electronics startup-planning application. The challenge simulator is in
+[`challenge/`](challenge/); the main application is documented below.
+
+![Seed 17 simulation summary with breach and trade counters](docs/screenshots/02-challenge-run-summary.png)
+
+*Challenge run evidence: 50 synthetic portfolios, 504 trading days, and the actual
+seed 17 approval, rejection, and verifier counters.*
+
+**Submission contents:** [VenturePilot overview](#part-a--venturepilot) · [Challenge overview and evidence](#part-b--yubi-challenge--problem-5) · [Run locally](#run-locally) · [Challenge write-up](challenge/SUBMISSION.md)
+
+## What's in this repository
+
+| Part | Purpose | Main technologies | Location |
+|---|---|---|---|
+| **A — BuildMyIdea / VenturePilot** | Help electronics founders plan a startup across product, BOM, operations, finance, team, risks, and compliance, then review evidence-backed Copilot proposals. | React, TypeScript, Vite, Node.js, SQLite, Ollama, Firebase | Root app · [Run locally](#run-locally) · [Agent workflow](#how-the-agents-collaborate) |
+| **B — Yubi Engineering Campus Challenge, Problem 5** | Simulate 50 synthetic portfolios for 504 trading days; agents propose orders and a deterministic gate decides whether trades can reach the ledger. | Python 3.12, NumPy, pytest, Hypothesis, Matplotlib | [`challenge/`](challenge/) · [Challenge screenshots and overview](#part-b-yubi-challenge--problem-5) |
+
+**Contents:** [VenturePilot overview and screenshots](#part-a--venturepilot) · [Run locally](#run-locally) · [Agent workflow](#how-the-agents-collaborate) · [Yubi challenge](#part-b-yubi-challenge--problem-5) · [Commands and verification](#commands-and-verification) · [Further reading](#reproducing-the-paper)
+
+## Part A — VenturePilot
+
+VenturePilot is a planning workspace for electronics startup founders. It brings
+startup identity and journey, product planning, bill of materials, manufacturing,
+supply chain, distribution, finance, team, risks, roadmap, scaling, and India-focused
+compliance evidence into one workspace. Its Copilot retrieves scoped startup and
+government evidence, runs selected specialist prompts plus a reviewer, and returns
+findings and proposed actions for the founder to inspect. It does not silently make
+business decisions or certify generated assumptions.
+
+### VenturePilot screenshots
+
+The public landing page is available without signing in. Workspace pages require a
+configured Firebase project and an authenticated session. For a signed-in demo
+startup, the relevant routes are `/dashboard`,
+`/startup/<startupId>/visual-plan` (Startup Journey), `/startup/<startupId>/team`,
+`/startup/<startupId>/finance`, `/startup/<startupId>/bom`,
+`/startup/<startupId>/risks`, `/startup/<startupId>/compliance`, and
+`/startup/<startupId>/copilot`. Run a Copilot query to display its result, including
+the **Do first** action ladder and evidence map.
+
+![VenturePilot public landing page](docs/screenshots/01-landing.png)
+
+*Public landing page. Authenticated workspace captures need to be added from a
+Firebase-signed-in session.*
+
+## Part B — Yubi Challenge: Problem 5
+
+The [`challenge/`](challenge/) folder contains a standalone Python simulation of 50
+synthetic client portfolios over 504 trading days. Seeded market regimes and client
+events feed research, allocation, and lot-rounded order proposals. A deterministic
+Compliance Gate records approval or rejection; the trade ledger accepts only an
+approved gate decision. A daily verifier checks portfolio state. The challenge has a
+CLI and generated evidence, not a dashboard.
+
+The full design, measured results, and known limits are in
+[`challenge/README.md`](challenge/README.md); the structured submission is
+[`challenge/SUBMISSION.md`](challenge/SUBMISSION.md).
+
+**Submission run command** (from the repository root):
+
+```sh
+cd challenge && make run
+```
+
+With the pinned Python environment installed, seed 17 runs in about 45 seconds on the
+measured machine. The five benchmark seeds reported zero verifier breaches and zero
+unsuitable trades. This is a synthetic evaluation, not a live investment model or a
+proof covering every possible market path.
+
+### Challenge evidence screenshots
+
+Each image below is rendered from the actual local simulation artifacts or command
+output. The NAV chart uses the recorded aggregate daily NAV series for seed 17.
+
+![Seed 17 simulation summary with breach and trade counters](docs/screenshots/02-challenge-run-summary.png)
+
+*Seed 17 run summary: proposal, approval, rejection, runtime, and verifier counters.*
+
+![Five-seed challenge benchmark table](docs/screenshots/03-challenge-benchmark.png)
+
+*Measured results for seeds 17, 29, 43, 71, and 101.*
+
+![Rogue agent proposal rejections from the deterministic compliance gate](docs/screenshots/04-gate-rogue-log.png)
+
+*The gate rejects the rogue agent's proposals and records rule reasons.*
+
+![Portfolio aggregate NAV and drawdown chart](docs/screenshots/05-nav-drawdown.png)
+
+*Aggregate NAV and drawdown calculated from the 504 daily observations in the seed 17 run.*
+
+![Challenge test suite output showing eight passing tests](docs/screenshots/06-challenge-tests.png)
+
+*Captured `make test` output: eight challenge tests passed.*
+
+The five measured seeds reported zero verifier breaches and zero unsuitable trades.
+This is evidence about the implemented checks and these seeds, not a proof for every
+possible portfolio or market path. The simulator's known coverage gaps and benchmark
+limitations are documented in [`challenge/README.md`](challenge/README.md).
 
 ## Run locally
 
